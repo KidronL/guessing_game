@@ -7,15 +7,19 @@ fn main() {
 
     let secret_number = rand::thread_rng().gen_range(1..=100);
 
+    //uncomment the below code to test out new logic added
     //println!("The secret number is: {secret_number}");
+
+    //Lives tracks the number of lives the player has based on the incorrect guesses
+    let _lives = 3;
     
     loop {
         println!("Please input your guess.");
 
-        let mut guess = String::new(); // A mutable variable with an inferred type of string.
+        let mut guess = String::new();
 
         io::stdin()
-            .read_line(&mut guess) // An example of referencing and ownership. Guess is being borrowed from the inital declaration of guess with &
+            .read_line(&mut guess)
             .expect("Failed to read line");
 
         let guess: u32 = match guess.trim().parse() {
@@ -27,8 +31,20 @@ fn main() {
 
         //Used match for modularty and ability to add additional arms in the future.
         match guess.cmp(&secret_number) {
-            Ordering::Less => println!("Too small!"),
-            Ordering::Greater => println!("Too big!"),
+            Ordering::Less => {
+                if guess + 10 >= secret_number {
+                    println!("Too small")
+                } else {
+                    println!("Way too small!")
+                }
+            },
+            Ordering::Greater => {
+                if guess - 10 <= secret_number {
+                    println!("Too big")
+                } else {
+                    println!("Way too big")
+                }
+            },
             Ordering::Equal => {
                 println!("You win!");
                 break;
