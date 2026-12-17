@@ -7,7 +7,6 @@ fn main() {
 
     let secret_number = rand::thread_rng().gen_range(1..=100);
 
-    //uncomment the below code to test out new logic added
     //println!("The secret number is: {secret_number}");
 
     //Lives tracks the number of lives the player has based on the incorrect guesses
@@ -25,7 +24,7 @@ fn main() {
         let guess: u32 = match guess.trim().parse() {
             Ok(num) => num,
             Err(_) => continue,
-        }; //Shadowing a variable and using a match statment to handle invalid input
+        };
 
         //println!("You guessed: {guess}");
 
