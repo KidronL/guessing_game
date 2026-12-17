@@ -23,9 +23,9 @@ fn main() {
             Err(_) => continue,
         }; //Shadowing a variable and using a match statment to handle invalid input
 
-        println!("You guessed: {guess}");
+        //println!("You guessed: {guess}");
 
-        //A conditional statement. A switch with a more concise syntax.
+        //Used match for modularty and ability to add additional arms in the future.
         match guess.cmp(&secret_number) {
             Ordering::Less => println!("Too small!"),
             Ordering::Greater => println!("Too big!"),
