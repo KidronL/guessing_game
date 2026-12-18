@@ -9,9 +9,7 @@ fn main() {
     let upper_limit = 100;
     println!("Guess the number!\n");
     game_loop(level, upper_limit);
-
-
-
+    
 }
 
 fn game_loop(lvl: i32, upr: u32) {
