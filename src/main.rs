@@ -3,13 +3,14 @@ use std::io;
 use rand::Rng;
 
 fn main() {
+    //TODO: Implement lives and game over mechanics
+    let _lives = 3;
     let level = 1;
     let upper_limit = 100;
     println!("Guess the number!\n");
     game_loop(level, upper_limit);
 
-    //Lives tracks the number of lives the player has based on the incorrect guesses
-    let _lives = 3;
+
 
 }
 
