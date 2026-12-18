@@ -5,7 +5,7 @@ use rand::Rng;
 fn main() {
     let level = 1;
     let upper_limit = 100;
-    println!("Guess the number!");
+    println!("Guess the number!\n");
     game_loop(level, upper_limit);
 
     //Lives tracks the number of lives the player has based on the incorrect guesses
@@ -15,7 +15,7 @@ fn main() {
 
 fn game_loop(lvl: i32, upr: u32) {
     println!("Level: {lvl}");
-    println!("Upper Limit: {upr}");
+    println!("Upper Limit: {upr}\n");
 
     let secret_number = rand::thread_rng().gen_range(1..=upr);
 
