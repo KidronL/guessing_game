@@ -42,20 +42,20 @@ fn game_loop(lvl: i32, upr: u32) {
         match guess.cmp(&secret_number) {
             Ordering::Less => {
                 if guess + 10 >= secret_number {
-                    println!("Too small")
+                    println!("Too small\n")
                 } else {
-                    println!("Way too small!")
+                    println!("Way too small!\n")
                 }
             },
             Ordering::Greater => {
                 if guess - 10 <= secret_number {
-                    println!("Too big")
+                    println!("Too big\n")
                 } else {
-                    println!("Way too big")
+                    println!("Way too big\n")
                 }
             },
             Ordering::Equal => {
-                println!("You win!");
+                println!("You win!\n");
                 game_loop(lvl + 1, upr + 10);
             },
         }
