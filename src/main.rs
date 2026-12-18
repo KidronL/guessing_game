@@ -9,8 +9,6 @@ fn main() {
 
     //Lives tracks the number of lives the player has based on the incorrect guesses
     let _lives = 3;
-    
-   
 
 }
 
