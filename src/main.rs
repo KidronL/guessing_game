@@ -3,16 +3,23 @@ use std::io;
 use rand::Rng;
 
 fn main() {
+    let level = 1;
     println!("Guess the number!");
-
-    let secret_number = rand::thread_rng().gen_range(1..=100);
-
-    //println!("The secret number is: {secret_number}");
+    game_loop(level);
 
     //Lives tracks the number of lives the player has based on the incorrect guesses
     let _lives = 3;
     
-    loop {
+   
+
+}
+
+fn game_loop(lvl: i32) {
+    println!("Level: {lvl}");
+
+    let secret_number = rand::thread_rng().gen_range(1..=100);
+
+     loop {
         println!("Please input your guess.");
 
         let mut guess = String::new();
@@ -49,7 +56,7 @@ fn main() {
             },
             Ordering::Equal => {
                 println!("You win!");
-                break;
+                game_loop(lvl + 1);
             },
         }
     }
