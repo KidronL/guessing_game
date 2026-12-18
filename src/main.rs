@@ -15,6 +15,7 @@ fn main() {
 
 fn game_loop(lvl: i32, upr: u32) {
     println!("Level: {lvl}");
+    println!("Upper Limit: {upr}");
 
     let secret_number = rand::thread_rng().gen_range(1..=upr);
 
