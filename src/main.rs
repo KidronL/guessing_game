@@ -28,13 +28,8 @@ fn game_loop(lvl: i32, upr: u32) {
         let guess: u32 = match guess.trim().parse() {
             Ok(num) => num,
             Err(_) => {
-                if guess == "q" {
-                   println!("Exiting Game");
-                   break;
-                } else {
-                    println!("Please enter a number :)"); 
-                    continue;
-                }
+                println!("Please enter a number :)");
+                continue;
             },
         };
 
