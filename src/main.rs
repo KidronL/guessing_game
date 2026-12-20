@@ -9,6 +9,25 @@ fn main() {
     game_loop(level, upper_limit);
 }
 
+enum Input {
+    Guess(u32),
+    Exit,
+    Invalid,
+}
+
+fn parse_input(raw: &str) -> Input {
+    let raw = raw.trim();
+
+    if raw.eq_ignore_ascii_case("q") || raw.eq_ignore_ascii_case("quit") {
+        return Input::Exit;
+    }
+
+    match raw.parse() {
+        Ok(num) => Input::Guess(num),
+        Err(_) => Input::Invalid,
+    }
+}
+
 fn game_loop(lvl: i32, upr: u32) {
     println!("Level: {lvl}");
     println!("Upper Limit: {upr}\n");
@@ -25,12 +44,13 @@ fn game_loop(lvl: i32, upr: u32) {
             .read_line(&mut guess)
             .expect("Failed to read line");
 
-        let guess: u32 = match guess.trim().parse() {
-            Ok(num) => num,
-            Err(_) => {
-                println!("Please enter a number :)");
+        let guess: u32 = match parse_input(&guess) {
+            Input::Exit => break,
+            Input::Guess(num) => num,
+            Input::Invalid => {
+                println!("Please enter a number\n");
                 continue;
-            },
+            }
         };
 
         //Main game logic. If loves != 0, the game will run, else you lose the game.
