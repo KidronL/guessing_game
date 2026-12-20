@@ -3,12 +3,10 @@ use std::io;
 use rand::Rng;
 
 fn main() {
-    //TODO: Implement lives and game over mechanics
     let level = 1;
     let upper_limit = 100;
     println!("Guess the number!\n");
     game_loop(level, upper_limit);
-
 }
 
 fn game_loop(lvl: i32, upr: u32) {
@@ -39,8 +37,6 @@ fn game_loop(lvl: i32, upr: u32) {
                 }
             },
         };
-
-        //println!("You guessed: {guess}");
 
         //Main game logic. If loves != 0, the game will run, else you lose the game.
         if lives != 0 {
